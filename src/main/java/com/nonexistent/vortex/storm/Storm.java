@@ -24,4 +24,9 @@ public class Storm {
         z = z + velocityZ;
         age = age + 1;
     }
+
+    @Override
+    public String toString() {
+        return "Storm at " + "(" + x + " ,  " + z +  "), " + age + " ticks old, " + intensity + " intensity";
+    }
 }
