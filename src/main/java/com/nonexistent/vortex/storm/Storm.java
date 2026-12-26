@@ -28,7 +28,8 @@ public class Storm {
 
     @Override
     public String toString() {
-        return "Storm at " + "(" + x + " ,  " + z +  "), " + age + " of " + lifespan + " ticks old, " + intensity + " intensity";
+        double progress = getProgress();
+        return "Storm at " + "(" + x + " ,  " + z +  "), " + age + " of " + lifespan + " ticks old, progress " + progress + "/1, " + intensity + " intensity";
     }
 
     public int getAge() {
@@ -37,5 +38,9 @@ public class Storm {
 
     public boolean isDead() {
         return age >= lifespan;
+    }
+
+    public double getProgress() {
+        return (double) age / lifespan;
     }
 }
