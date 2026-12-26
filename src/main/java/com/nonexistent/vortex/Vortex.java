@@ -3,6 +3,7 @@ package com.nonexistent.vortex;
 import com.nonexistent.vortex.storm.Storm;
 import com.nonexistent.vortex.storm.StormManager;
 import net.minecraft.commands.Commands;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import org.slf4j.Logger;
@@ -129,11 +130,14 @@ public class Vortex {
     @SubscribeEvent
     public void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(
-                Commands.literal("vortex").executes(context -> {
-                    Storm storm = new Storm(0, 0, 0.05, 0.05, 0.2);
-                    manager.addStorm(storm);
-                    return 1;
-                })
+                Commands.literal("vortex").then(
+                        Commands.literal("spawn").executes(context -> {
+                            Vec3 playerPos = context.getSource().getPosition();
+                            Storm storm = new Storm(playerPos.x, playerPos.z, 0.05, 0.05, 0.2);
+                            manager.addStorm(storm);
+                            return 1;
+                        })
+                )
         );
     }
 }
