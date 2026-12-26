@@ -29,4 +29,8 @@ public class Storm {
     public String toString() {
         return "Storm at " + "(" + x + " ,  " + z +  "), " + age + " ticks old, " + intensity + " intensity";
     }
+
+    public int getAge() {
+        return age;
+    }
 }

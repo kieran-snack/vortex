@@ -14,7 +14,9 @@ public class StormManager {
     public void tick() {
         for (Storm storm : storms) {
             storm.tick();
-            Vortex.LOGGER.info(storm.toString());
+            if (storm.getAge() % 20 == 0) {
+                Vortex.LOGGER.info(storm.toString());
+            }
         }
     }
 }
