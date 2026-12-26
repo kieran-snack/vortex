@@ -2,6 +2,8 @@ package com.nonexistent.vortex;
 
 import com.nonexistent.vortex.storm.Storm;
 import com.nonexistent.vortex.storm.StormManager;
+import net.minecraft.commands.Commands;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import org.slf4j.Logger;
 
@@ -118,13 +120,20 @@ public class Vortex {
     public void onServerStarting(ServerStartingEvent event) {
         // Do something when the server starts
         LOGGER.info("HELLO from server starting");
-        Storm storm = new Storm(0, 0, 0.05, 0.05, 0.2);
-        manager.addStorm(storm);
-
     }
 
     @SubscribeEvent
     public void onServerTick(ServerTickEvent.Post event) {
         manager.tick();
+    }
+    @SubscribeEvent
+    public void onRegisterCommands(RegisterCommandsEvent event) {
+        event.getDispatcher().register(
+                Commands.literal("vortex").executes(context -> {
+                    Storm storm = new Storm(0, 0, 0.05, 0.05, 0.2);
+                    manager.addStorm(storm);
+                    return 1;
+                })
+        );
     }
 }
