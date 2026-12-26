@@ -48,4 +48,9 @@ public class Storm {
     public double getCurrentIntensity () {
         return Math.sin(getProgress() * Math.PI) * intensity;
     }
+
+    public StormSnapshot toSnapshot() {
+        double currentIntensity = getCurrentIntensity();
+        return new StormSnapshot(x, z, currentIntensity);
+    }
 }
