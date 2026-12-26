@@ -137,6 +137,11 @@ public class Vortex {
                             manager.addStorm(storm);
                             return 1;
                         })
+                ).then(
+                        Commands.literal("clear").executes(context -> {
+                            manager.clearStorms();
+                            return 1;
+                        })
                 )
         );
     }

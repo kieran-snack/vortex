@@ -22,4 +22,9 @@ public class StormManager {
             Vortex.LOGGER.info("Storm fizzled out :(");
         }
     }
+
+    public void clearStorms() {
+        storms.clear();
+        Vortex.LOGGER.info("Cleared all storms.");
+    }
 }
