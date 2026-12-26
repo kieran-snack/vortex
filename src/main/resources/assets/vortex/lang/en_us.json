@@ -1,0 +1,13 @@
+{
+  "itemGroup.vortex": "Example Mod Tab",
+  "block.vortex.example_block": "Example Block",
+  "item.vortex.example_item": "Example Item",
+
+  "vortex.configuration.title": "Vortex Configs",
+  "vortex.configuration.section.vortex.common.toml": "Vortex Configs",
+  "vortex.configuration.section.vortex.common.toml.title": "Vortex Configs",
+  "vortex.configuration.items": "Item List",
+  "vortex.configuration.logDirtBlock": "Log Dirt Block",
+  "vortex.configuration.magicNumberIntroduction": "Magic Number Text",
+  "vortex.configuration.magicNumber": "Magic Number"
+}
