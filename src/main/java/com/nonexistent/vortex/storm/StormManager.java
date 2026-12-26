@@ -1,5 +1,7 @@
 package com.nonexistent.vortex.storm;
 
+import com.nonexistent.vortex.Vortex;
+
 import java.util.ArrayList;
 
 public class StormManager {
@@ -12,6 +14,7 @@ public class StormManager {
     public void tick() {
         for (Storm storm : storms) {
             storm.tick();
+            Vortex.LOGGER.info(storm.toString());
         }
     }
 }
