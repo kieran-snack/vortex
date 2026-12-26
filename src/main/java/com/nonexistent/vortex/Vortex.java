@@ -133,7 +133,7 @@ public class Vortex {
                 Commands.literal("vortex").then(
                         Commands.literal("spawn").executes(context -> {
                             Vec3 playerPos = context.getSource().getPosition();
-                            Storm storm = new Storm(playerPos.x, playerPos.z, 0.05, 0.05, 0.2);
+                            Storm storm = new Storm(playerPos.x, playerPos.z, 0.05, 0.05, 0.2, 200);
                             manager.addStorm(storm);
                             return 1;
                         })

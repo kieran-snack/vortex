@@ -7,15 +7,16 @@ public class Storm {
     private double velocityZ; // Speed of storm in z
     private double intensity; // How intense the storm is
     private int age; // How long storm has been alive (live long and prosper 🖖)
+    private int lifespan; // How long storm goes on for (ticks)
 
     // Constructor & setting fields
-    public Storm (double x, double z, double velocityX, double velocityZ, double intensity) {
+    public Storm (double x, double z, double velocityX, double velocityZ, double intensity, int lifespan) {
         this.x = x;
         this.z = z;
         this.velocityX = velocityX;
         this.velocityZ = velocityZ;
         this.intensity = intensity;
-
+        this.lifespan = lifespan;
 
     }
 
@@ -27,7 +28,7 @@ public class Storm {
 
     @Override
     public String toString() {
-        return "Storm at " + "(" + x + " ,  " + z +  "), " + age + " ticks old, " + intensity + " intensity";
+        return "Storm at " + "(" + x + " ,  " + z +  "), " + age + " of " + lifespan + " ticks old, " + intensity + " intensity";
     }
 
     public int getAge() {
