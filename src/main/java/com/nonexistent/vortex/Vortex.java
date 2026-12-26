@@ -135,11 +135,19 @@ public class Vortex {
                             Vec3 playerPos = context.getSource().getPosition();
                             Storm storm = new Storm(playerPos.x, playerPos.z, 0.05, 0.05, 0.2, 200);
                             manager.addStorm(storm);
+                            context.getSource().sendSuccess(() -> Component.literal("Successfully spawned storm :D"), true);
                             return 1;
                         })
                 ).then(
                         Commands.literal("clear").executes(context -> {
                             manager.clearStorms();
+                            context.getSource().sendSuccess(() -> Component.literal("Successfully cleared storms :D"), true);
+                            return 1;
+                        })
+                ).then(
+                        Commands.literal("status").executes(context -> {
+                            int stormCount = manager.getStormCount();
+                            context.getSource().sendSuccess(() -> Component.literal("Storm count: " + stormCount + " storms"), false);
                             return 1;
                         })
                 )

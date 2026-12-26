@@ -27,4 +27,8 @@ public class StormManager {
         storms.clear();
         Vortex.LOGGER.info("Cleared all storms.");
     }
+
+    public int getStormCount() {
+        return storms.size();
+    }
 }
