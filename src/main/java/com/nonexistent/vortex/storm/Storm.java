@@ -1,0 +1,27 @@
+package com.nonexistent.vortex.storm;
+
+public class Storm {
+    private double x; // X coordinate of storm
+    private double z; // Z coordinate of storm
+    private double velocityX; // Speed of storm in x
+    private double velocityZ; // Speed of storm in z
+    private double intensity; // How intense the storm is
+    private int age; // How long storm has been alive (live long and prosper 🖖)
+
+    // Constructor & setting fields
+    public Storm (double x, double z, double velocityX, double velocityZ, double intensity) {
+        this.x = x;
+        this.z = z;
+        this.velocityX = velocityX;
+        this.velocityZ = velocityZ;
+        this.intensity = intensity;
+
+
+    }
+
+    public void tick() {
+        x = x + velocityX;
+        z = z + velocityZ;
+        age = age + 1;
+    }
+}
