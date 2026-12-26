@@ -29,7 +29,8 @@ public class Storm {
     @Override
     public String toString() {
         double progress = getProgress();
-        return "Storm at " + "(" + x + " ,  " + z +  "), " + age + " of " + lifespan + " ticks old, progress " + progress + "/1, " + intensity + " intensity";
+        double currentIntensity = getCurrentIntensity();
+        return "Storm at " + "(" + x + " ,  " + z +  "), " + age + " of " + lifespan + " ticks old, progress " + progress + "/1, " + currentIntensity + " intensity";
     }
 
     public int getAge() {
@@ -42,5 +43,9 @@ public class Storm {
 
     public double getProgress() {
         return (double) age / lifespan;
+    }
+
+    public double getCurrentIntensity () {
+        return Math.sin(getProgress() * Math.PI) * intensity;
     }
 }
