@@ -34,4 +34,8 @@ public class Storm {
     public int getAge() {
         return age;
     }
+
+    public boolean isDead() {
+        return age >= lifespan;
+    }
 }

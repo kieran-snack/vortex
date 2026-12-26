@@ -18,5 +18,8 @@ public class StormManager {
                 Vortex.LOGGER.info(storm.toString());
             }
         }
+        if (storms.removeIf(Storm::isDead)) {
+            Vortex.LOGGER.info("Storm fizzled out :(");
+        }
     }
 }
