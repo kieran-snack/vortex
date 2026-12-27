@@ -1,5 +1,7 @@
 package com.nonexistent.vortex.storm;
 
+import net.minecraft.nbt.CompoundTag;
+
 public class Storm {
     private double x; // X coordinate of storm
     private double z; // Z coordinate of storm
@@ -52,6 +54,32 @@ public class Storm {
     public StormSnapshot toSnapshot() {
         double currentIntensity = getCurrentIntensity();
         return new StormSnapshot(x, z, currentIntensity);
+    }
+
+    public CompoundTag save() {
+        CompoundTag tag = new CompoundTag();
+        tag.putDouble("x", x);
+        tag.putDouble("z", z);
+        tag.putDouble("velocityX", velocityX);
+        tag.putDouble("velocityZ", velocityZ);
+        tag.putDouble("intensity", intensity);
+        tag.putInt("age", age);
+        tag.putInt("lifespan", lifespan);
+        return tag;
+    }
+
+
+    public static Storm load(CompoundTag tag) {
+        Storm storm = new Storm(
+                tag.getDouble("x"),
+                tag.getDouble("z"),
+                tag.getDouble("velocityX"),
+                tag.getDouble("velocityZ"),
+                tag.getDouble("intensity"),
+                tag.getInt("lifespan"));
+        storm.age = tag.getInt("age");
+        return storm;
+
     }
 
 }
