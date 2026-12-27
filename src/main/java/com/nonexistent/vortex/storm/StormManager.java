@@ -26,6 +26,7 @@ public class StormManager extends SavedData {
         if (storms.removeIf(Storm::isDead)) {
             Vortex.LOGGER.info("Storm fizzled out :(");
         }
+        setDirty();
     }
 
     public void clearStorms() {

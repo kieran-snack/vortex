@@ -5,6 +5,7 @@ import com.nonexistent.vortex.network.StormSyncPayload;
 import com.nonexistent.vortex.storm.Storm;
 import com.nonexistent.vortex.storm.StormManager;
 import net.minecraft.commands.Commands;
+import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -49,7 +50,7 @@ public class Vortex {
     // Directly reference a slf4j logger
     public static final Logger LOGGER = LogUtils.getLogger();
     // Create StormManager
-    private StormManager manager = new StormManager();
+    private StormManager manager;
     // Create a Deferred Register to hold Blocks which will all be registered under the "vortex" namespace
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
     // Create a Deferred Register to hold Items which will all be registered under the "vortex" namespace
@@ -135,6 +136,10 @@ public class Vortex {
     public void onServerStarting(ServerStartingEvent event) {
         // Do something when the server starts
         LOGGER.info("HELLO from server starting");
+        manager = event.getServer().overworld().getDataStorage().computeIfAbsent(
+                new SavedData.Factory<>(StormManager::new, StormManager::load),
+                "vortex_storms"
+        );
     }
 
     @SubscribeEvent
