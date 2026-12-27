@@ -1,10 +1,15 @@
 package com.nonexistent.vortex.storm;
 
 import com.nonexistent.vortex.Vortex;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.world.level.saveddata.SavedData;
 
+import java.lang.annotation.Native;
 import java.util.ArrayList;
 
-public class StormManager {
+public class StormManager extends SavedData {
     private ArrayList<Storm> storms = new ArrayList<>();
 
     public void addStorm(Storm storm) {
@@ -40,4 +45,16 @@ public class StormManager {
         }
         return snapshots;
     }
+
+    @Override
+    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+        ListTag stormList = new ListTag();
+        for (Storm storm : storms) {
+            stormList.add(storm.save());
+        }
+        tag.put("storms", stormList);
+        return tag;
+    }
+
+
 }

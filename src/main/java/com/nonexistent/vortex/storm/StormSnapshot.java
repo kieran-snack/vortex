@@ -1,6 +1,7 @@
 package com.nonexistent.vortex.storm;
 
 import io.netty.buffer.ByteBuf;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
@@ -25,4 +26,5 @@ public record StormSnapshot(double x, double z, double intensity) {
         double wind = (1 - distance / radius) * intensity;
         return wind;
     }
+
 }
