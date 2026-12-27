@@ -1,11 +1,15 @@
 package com.nonexistent.vortex;
 
+import com.nonexistent.vortex.client.ClientStorms;
+import com.nonexistent.vortex.network.StormSyncPayload;
 import com.nonexistent.vortex.storm.Storm;
 import com.nonexistent.vortex.storm.StormManager;
 import net.minecraft.commands.Commands;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -77,6 +81,8 @@ public class Vortex {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
+        modEventBus.addListener(this::registerPayloads);
+
         // Register the Deferred Register to the mod event bus so blocks get registered
         BLOCKS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered
@@ -109,6 +115,14 @@ public class Vortex {
         Config.ITEM_STRINGS.get().forEach((item) -> LOGGER.info("ITEM >> {}", item));
     }
 
+    private void registerPayloads(RegisterPayloadHandlersEvent event) {
+        event.registrar("1").playToClient(
+                StormSyncPayload.TYPE,
+                StormSyncPayload.STREAM_CODEC,
+                (payload, context) -> ClientStorms.update(payload.snapshots())
+        );
+    }
+
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
@@ -126,6 +140,7 @@ public class Vortex {
     @SubscribeEvent
     public void onServerTick(ServerTickEvent.Post event) {
         manager.tick();
+        PacketDistributor.sendToAllPlayers(new StormSyncPayload(manager.getSnapshots()));
     }
     @SubscribeEvent
     public void onRegisterCommands(RegisterCommandsEvent event) {
