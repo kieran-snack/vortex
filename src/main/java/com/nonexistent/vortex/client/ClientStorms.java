@@ -1,0 +1,18 @@
+package com.nonexistent.vortex.client;
+
+import com.nonexistent.vortex.storm.StormSnapshot;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ClientStorms {
+    private static List<StormSnapshot> snapshots = new ArrayList<>();
+
+    public static void update(List<StormSnapshot> newSnapshots) {
+        snapshots = newSnapshots;
+    }
+
+    public static List<StormSnapshot> getStorms() {
+        return snapshots;
+    }
+}
