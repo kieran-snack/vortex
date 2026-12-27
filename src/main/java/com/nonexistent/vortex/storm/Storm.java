@@ -53,4 +53,18 @@ public class Storm {
         double currentIntensity = getCurrentIntensity();
         return new StormSnapshot(x, z, currentIntensity);
     }
+
+    public double distanceTo(double otherX, double otherZ) {
+        return Math.hypot(otherX - x, otherZ - z);
+    }
+
+    public double getWindAt(double otherX, double otherZ) {
+        double distance = distanceTo(otherX, otherZ);
+        double radius = 50;
+        if (distance > radius) {
+            return 0;
+        }
+        double wind = (1 - distance / radius) * getCurrentIntensity();
+        return wind;
+    }
 }
