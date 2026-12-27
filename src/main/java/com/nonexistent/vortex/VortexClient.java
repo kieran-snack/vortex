@@ -41,7 +41,7 @@ public class VortexClient {
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
         Level level = Minecraft.getInstance().level;
-        if (level == null) {
+        if (level == null || Minecraft.getInstance().isPaused()) {
             return;
         }
         for (StormSnapshot  snapshot : ClientStorms.getStorms()) {
