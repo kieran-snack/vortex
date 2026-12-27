@@ -11,4 +11,18 @@ public record StormSnapshot(double x, double z, double intensity) {
             ByteBufCodecs.DOUBLE, StormSnapshot::intensity,
             StormSnapshot::new
     );
+
+    public double distanceTo(double otherX, double otherZ) {
+        return Math.hypot(otherX - x, otherZ - z);
+    }
+
+    public double getWindAt(double otherX, double otherZ) {
+        double distance = distanceTo(otherX, otherZ);
+        double radius = 50;
+        if (distance > radius) {
+            return 0;
+        }
+        double wind = (1 - distance / radius) * intensity;
+        return wind;
+    }
 }

@@ -5,6 +5,7 @@ import com.nonexistent.vortex.storm.StormSnapshot;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -45,6 +46,12 @@ public class VortexClient {
         }
         for (StormSnapshot  snapshot : ClientStorms.getStorms()) {
             double width = snapshot.intensity() * 200;
+
+            Player player = Minecraft.getInstance().player;
+            double windStrengthFactor = Config.WIND_STRENGTH.get();
+
+            double wind = snapshot.getWindAt(player.getX(), player.getZ()) * windStrengthFactor;
+            player.push(wind, 0, wind);
             for (int i = 0; i < 10; i++) {
                 double offsetX = Math.random() * width - width / 2;
                 double offsetZ = Math.random() * width - width / 2;

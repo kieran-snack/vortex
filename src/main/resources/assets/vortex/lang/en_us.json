@@ -11,5 +11,7 @@
   "vortex.configuration.magicNumberIntroduction": "Magic Number Text",
   "vortex.configuration.magicNumber": "Magic Number",
   "vortex.configuration.stormLifespan": "Storm Lifespan",
-  "vortex.configuration.stormLifespan.tooltip": "How long a storm lasts, in ticks. (20t = 1 sec!)"
+  "vortex.configuration.stormLifespan.tooltip": "How long a storm lasts, in ticks. (20t = 1 sec!)",
+  "vortex.configuration.windStrength": "Wind Strength",
+  "vortex.configuration.windStrength.tooltip": "How intense the wind is (0.1 - 1)."
 }

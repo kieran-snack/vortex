@@ -29,6 +29,10 @@ public class Config {
             .comment("Changes how long the storm lasts (in ticks).")
             .defineInRange("stormLifespan", 1200, 200, Integer.MAX_VALUE);
 
+    public static final ModConfigSpec.DoubleValue WIND_STRENGTH = BUILDER
+            .comment("Changes how intense the wind is, from 0.1 to 1.")
+            .defineInRange("windStrength", 0.3, 0.1, 1.0);
+
     public static final ModConfigSpec.ConfigValue<String> MAGIC_NUMBER_INTRODUCTION = BUILDER
             .comment("What you want the introduction message to be for the magic number")
             .define("magicNumberIntroduction", "The magic number is... ");
