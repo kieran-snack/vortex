@@ -1,4 +1,14 @@
 package com.nonexistent.vortex.storm;
 
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+
 public record StormSnapshot(double x, double z, double intensity) {
+    public static final StreamCodec<ByteBuf, StormSnapshot> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.DOUBLE, StormSnapshot::x,
+            ByteBufCodecs.DOUBLE, StormSnapshot::z,
+            ByteBufCodecs.DOUBLE, StormSnapshot::intensity,
+            StormSnapshot::new
+    );
 }
