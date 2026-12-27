@@ -56,5 +56,14 @@ public class StormManager extends SavedData {
         return tag;
     }
 
+    public static StormManager load(CompoundTag tag, HolderLookup.Provider registries) {
+        StormManager manager = new StormManager();
+        ListTag stormList = tag.getList("storms", ListTag.TAG_COMPOUND);
+        for (int i = 0; i < stormList.size(); i++) {
+            manager.addStorm(Storm.load(stormList.getCompound(i)));
+        }
+        return manager;
+    }
+
 
 }
