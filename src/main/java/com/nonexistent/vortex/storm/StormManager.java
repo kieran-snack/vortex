@@ -31,4 +31,13 @@ public class StormManager {
     public int getStormCount() {
         return storms.size();
     }
+
+    public ArrayList<StormSnapshot> getSnapshots() {
+        ArrayList<StormSnapshot> snapshots = new ArrayList<>();
+        for (Storm storm : storms) {
+            StormSnapshot snapshot = storm.toSnapshot();
+            snapshots.add(snapshot);
+        }
+        return snapshots;
+    }
 }
