@@ -1,14 +1,22 @@
 package com.nonexistent.vortex;
 
+import com.nonexistent.vortex.client.ClientStorms;
+import com.nonexistent.vortex.storm.StormSnapshot;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+
+import java.util.ArrayList;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
 @Mod(value = Vortex.MODID, dist = Dist.CLIENT)
@@ -28,4 +36,18 @@ public class VortexClient {
         Vortex.LOGGER.info("HELLO FROM CLIENT SETUP");
         Vortex.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
     }
+
+    @SubscribeEvent
+    public static void onClientTick(ClientTickEvent.Post event) {
+        Level level = Minecraft.getInstance().level;
+        if (level == null) {
+            return;
+        }
+        for (StormSnapshot  snapshot : ClientStorms.getStorms()) {
+            for (int i = 0; i < 10; i++) {
+                level.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, snapshot.x(), 135, snapshot.z(), 0, 0, 0);
+            }
+        }
+    }
+
 }

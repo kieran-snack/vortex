@@ -12,7 +12,6 @@ public class ClientStorms {
     public static void update(List<StormSnapshot> newSnapshots) {
         snapshots = newSnapshots;
         int stormCount = snapshots.size();
-        Vortex.LOGGER.info("Client has  " + stormCount + " storms.");
     }
 
     public static List<StormSnapshot> getStorms() {
