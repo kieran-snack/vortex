@@ -72,11 +72,11 @@ public class VortexClient {
             for (int i = 0; i < 20; i++) {
                 double height = Math.random() * Config.FUNNEL_HEIGHT.get(); // height in test world was ~110, so using range 20
                 double funnelWidth = height * 0.3;
-                double angle = Math.random() * (2 * Math.PI);
+                double angle = (level.getGameTime() * 0.3) + (height * 0.2);
                 double radius = funnelWidth / 2;
                 double offsetX = Math.cos(angle) * radius;
                 double offsetZ = Math.sin(angle) * radius;
-                level.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, snapshot.x() + offsetX, groundY + height, snapshot.z() + offsetZ, 0, 0, 0);
+                level.addParticle(ParticleTypes.LARGE_SMOKE, true, snapshot.x() + offsetX, groundY + height, snapshot.z() + offsetZ, 0, 0, 0);
             }
         }
     }
