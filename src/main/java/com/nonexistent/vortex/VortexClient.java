@@ -51,7 +51,12 @@ public class VortexClient {
             double windStrengthFactor = Config.WIND_STRENGTH.get();
 
             double wind = snapshot.getWindAt(player.getX(), player.getZ()) * windStrengthFactor;
-            player.push(wind, 0, wind);
+            double distance = snapshot.distanceTo(player.getX(), player.getZ());
+            double directionX = (snapshot.x() - player.getX()) / distance;
+            double directionZ = (snapshot.z() - player.getZ()) / distance;
+            if (distance >= 1) {
+                player.push(wind * directionX, 0, wind * directionZ);
+            }
             for (int i = 0; i < 10; i++) {
                 double offsetX = Math.random() * width - width / 2;
                 double offsetZ = Math.random() * width - width / 2;
