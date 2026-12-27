@@ -15,5 +15,7 @@
   "vortex.configuration.windStrength": "Wind Strength",
   "vortex.configuration.windStrength.tooltip": "How intense the wind is (0 - 1).",
   "vortex.configuration.funnelHeight": "Funnel Height",
-  "vortex.configuration.funnelHeight.tooltip": "How tall the funnel is (10-300 blocks)."
+  "vortex.configuration.funnelHeight.tooltip": "How tall the funnel is (10-300 blocks).",
+  "vortex.configuration.stormIntensity": "Storm Intensity",
+  "vortex.configuration.stormIntensity.tooltip": "How intense the storm is (0.05 - 1.0)."
 }

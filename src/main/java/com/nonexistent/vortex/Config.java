@@ -37,6 +37,10 @@ public class Config {
             .comment("How tall the funnel cloud is.")
             .defineInRange("funnelHeight", 20, 10, 300);
 
+    public static final ModConfigSpec.DoubleValue STORM_INTENSITY = BUILDER
+            .comment("How intense the storm is.")
+            .defineInRange("stormIntensity", 0.2, 0.05, 1.0);
+
     public static final ModConfigSpec.ConfigValue<String> MAGIC_NUMBER_INTRODUCTION = BUILDER
             .comment("What you want the introduction message to be for the magic number")
             .define("magicNumberIntroduction", "The magic number is... ");
