@@ -44,9 +44,10 @@ public class VortexClient {
             return;
         }
         for (StormSnapshot  snapshot : ClientStorms.getStorms()) {
+            double width = snapshot.intensity() * 200;
             for (int i = 0; i < 10; i++) {
-                double offsetX = Math.random() * 20 - 10;
-                double offsetZ = Math.random() * 20 - 10;
+                double offsetX = Math.random() * width - 10;
+                double offsetZ = Math.random() * width - 10;
                 level.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, offsetX + snapshot.x(), 135, snapshot.z(), 0, 0, 0);
             }
         }

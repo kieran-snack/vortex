@@ -9,5 +9,7 @@
   "vortex.configuration.items": "Item List",
   "vortex.configuration.logDirtBlock": "Log Dirt Block",
   "vortex.configuration.magicNumberIntroduction": "Magic Number Text",
-  "vortex.configuration.magicNumber": "Magic Number"
+  "vortex.configuration.magicNumber": "Magic Number",
+  "vortex.configuration.stormLifespan": "Storm Lifespan",
+  "vortex.configuration.stormLifespan.tooltip": "How long a storm lasts, in ticks. (20t = 1 sec!)"
 }
