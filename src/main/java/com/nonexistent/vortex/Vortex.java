@@ -5,6 +5,7 @@ import com.nonexistent.vortex.network.StormSyncPayload;
 import com.nonexistent.vortex.storm.Storm;
 import com.nonexistent.vortex.storm.StormManager;
 import com.nonexistent.vortex.storm.StormType;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.Vec3;
@@ -152,13 +153,17 @@ public class Vortex {
     public void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(
                 Commands.literal("vortex").then(
-                        Commands.literal("spawn").executes(context -> {
-                            Vec3 playerPos = context.getSource().getPosition();
-                            Storm storm = new Storm(playerPos.x, playerPos.z, 0.05, 0.05, Config.STORM_INTENSITY.get(), Config.STORM_LIFESPAN.get(), StormType.THUNDERSTORM);
-                            manager.addStorm(storm);
-                            context.getSource().sendSuccess(() -> Component.literal("Successfully spawned storm :D"), true);
-                            return 1;
-                        })
+                        Commands.literal("spawn").then(
+                            Commands.literal("supercell").executes(context -> {
+                                spawnStorm(context.getSource(), StormType.SUPERCELL);
+                                return 1;
+                            })
+                        ).then(
+                                Commands.literal("thunderstorm").executes(context -> {
+                                    spawnStorm(context.getSource(), StormType.THUNDERSTORM);
+                                    return 1;
+                                })
+                        )
                 ).then(
                         Commands.literal("clear").executes(context -> {
                             manager.clearStorms();
@@ -173,5 +178,13 @@ public class Vortex {
                         })
                 )
         );
+    }
+
+    private int spawnStorm(CommandSourceStack source, StormType type) {
+        Vec3 playerPos = source.getPosition();
+        Storm storm = new Storm(playerPos.x, playerPos.z, 0.05, 0.05, Config.STORM_INTENSITY.get(), Config.STORM_LIFESPAN.get(), type);
+        manager.addStorm(storm);
+        source.sendSuccess(() -> Component.literal("Successfully spawned " + type.name() + " :D"), true);
+        return 1;
     }
 }
