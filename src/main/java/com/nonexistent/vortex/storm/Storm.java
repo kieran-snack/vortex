@@ -10,15 +10,17 @@ public class Storm {
     private double intensity; // How intense the storm is
     private int age; // How long storm has been alive (live long and prosper 🖖)
     private int lifespan; // How long storm goes on for (ticks)
+    private StormType type;
 
     // Constructor & setting fields
-    public Storm (double x, double z, double velocityX, double velocityZ, double intensity, int lifespan) {
+    public Storm (double x, double z, double velocityX, double velocityZ, double intensity, int lifespan, StormType type) {
         this.x = x;
         this.z = z;
         this.velocityX = velocityX;
         this.velocityZ = velocityZ;
         this.intensity = intensity;
         this.lifespan = lifespan;
+        this.type = type;
 
     }
 
@@ -32,7 +34,10 @@ public class Storm {
     public String toString() {
         double progress = getProgress();
         double currentIntensity = getCurrentIntensity();
-        return "Storm at " + "(" + x + " ,  " + z +  "), " + age + " of " + lifespan + " ticks old, progress " + progress + "/1, " + currentIntensity + " intensity";
+        return String.format(
+                "Storm at (%.1f, %.1f), age %d of %d ticks old, progress %.2f/1, %.2f intensity, type %s",
+                x, z, age, lifespan, progress, currentIntensity, type
+        );
     }
 
     public int getAge() {
@@ -65,6 +70,7 @@ public class Storm {
         tag.putDouble("intensity", intensity);
         tag.putInt("age", age);
         tag.putInt("lifespan", lifespan);
+        tag.putString("type", type.name());
         return tag;
     }
 
@@ -76,7 +82,8 @@ public class Storm {
                 tag.getDouble("velocityX"),
                 tag.getDouble("velocityZ"),
                 tag.getDouble("intensity"),
-                tag.getInt("lifespan"));
+                tag.getInt("lifespan"),
+                StormType.valueOf(tag.getString("type")));
         storm.age = tag.getInt("age");
         return storm;
 

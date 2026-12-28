@@ -4,6 +4,7 @@ import com.nonexistent.vortex.client.ClientStorms;
 import com.nonexistent.vortex.network.StormSyncPayload;
 import com.nonexistent.vortex.storm.Storm;
 import com.nonexistent.vortex.storm.StormManager;
+import com.nonexistent.vortex.storm.StormType;
 import net.minecraft.commands.Commands;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.Vec3;
@@ -153,7 +154,7 @@ public class Vortex {
                 Commands.literal("vortex").then(
                         Commands.literal("spawn").executes(context -> {
                             Vec3 playerPos = context.getSource().getPosition();
-                            Storm storm = new Storm(playerPos.x, playerPos.z, 0.05, 0.05, Config.STORM_INTENSITY.get(), Config.STORM_LIFESPAN.get());
+                            Storm storm = new Storm(playerPos.x, playerPos.z, 0.05, 0.05, Config.STORM_INTENSITY.get(), Config.STORM_LIFESPAN.get(), StormType.SUPERCELL);
                             manager.addStorm(storm);
                             context.getSource().sendSuccess(() -> Component.literal("Successfully spawned storm :D"), true);
                             return 1;
