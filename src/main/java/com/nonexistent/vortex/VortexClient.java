@@ -57,6 +57,12 @@ public class VortexClient {
             double windStrengthFactor = Config.WIND_STRENGTH.get();
 
             double wind = snapshot.getWindAt(player.getX(), player.getZ()) * windStrengthFactor;
+            double roofY = level.getHeight(Heightmap.Types.MOTION_BLOCKING, player.getBlockX(), player.getBlockZ());
+
+            if (player.getEyeY() < roofY) {
+                wind = 0;
+            }
+
             double distance = snapshot.distanceTo(player.getX(), player.getZ());
             double directionX = (snapshot.x() - player.getX()) / distance;
             double directionZ = (snapshot.z() - player.getZ()) / distance;
