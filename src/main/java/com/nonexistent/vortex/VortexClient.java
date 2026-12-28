@@ -1,6 +1,7 @@
 package com.nonexistent.vortex;
 
 import com.nonexistent.vortex.client.ClientStorms;
+import com.nonexistent.vortex.storm.Shelter;
 import com.nonexistent.vortex.storm.StormSnapshot;
 import com.nonexistent.vortex.storm.StormType;
 import net.minecraft.client.Minecraft;
@@ -52,9 +53,7 @@ public class VortexClient {
 
             Player player = Minecraft.getInstance().player;
 
-            double roofY = level.getHeight(Heightmap.Types.MOTION_BLOCKING, player.getBlockX(), player.getBlockZ());
-
-            if (player.getEyeY() > roofY) {
+            if (!Shelter.isSheltered(level, player)) {
                 Vec3 push = snapshot.getPushAt(player.getX(), player.getZ());
                 player.push(push.x, push.y, push.z);
             }
