@@ -154,7 +154,7 @@ public class Vortex {
                 Commands.literal("vortex").then(
                         Commands.literal("spawn").executes(context -> {
                             Vec3 playerPos = context.getSource().getPosition();
-                            Storm storm = new Storm(playerPos.x, playerPos.z, 0.05, 0.05, Config.STORM_INTENSITY.get(), Config.STORM_LIFESPAN.get(), StormType.SUPERCELL);
+                            Storm storm = new Storm(playerPos.x, playerPos.z, 0.05, 0.05, Config.STORM_INTENSITY.get(), Config.STORM_LIFESPAN.get(), StormType.THUNDERSTORM);
                             manager.addStorm(storm);
                             context.getSource().sendSuccess(() -> Component.literal("Successfully spawned storm :D"), true);
                             return 1;

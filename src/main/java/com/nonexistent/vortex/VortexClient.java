@@ -2,6 +2,7 @@ package com.nonexistent.vortex;
 
 import com.nonexistent.vortex.client.ClientStorms;
 import com.nonexistent.vortex.storm.StormSnapshot;
+import com.nonexistent.vortex.storm.StormType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ParticleTypes;
@@ -17,6 +18,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.registries.RegistryManager;
 
 import java.util.ArrayList;
 
@@ -60,9 +62,15 @@ public class VortexClient {
             double directionZ = (snapshot.z() - player.getZ()) / distance;
             double spinX = -directionZ;
             double spinZ = directionX;
-            if (distance >= 1) {
-                player.push(wind * (directionX + spinX), 0, wind * (directionZ + spinZ));
+
+            if (snapshot.type() == StormType.SUPERCELL) {
+                if (distance >= 1) {
+                    player.push(wind * (directionX + spinX), 0, wind * (directionZ + spinZ));
+                }
+            } else {
+                player.push((wind * 0.3), 0, (wind * 0.3));
             }
+
             for (int i = 0; i < 10; i++) {
                 double offsetX = Math.random() * width - width / 2;
                 double offsetZ = Math.random() * width - width / 2;
@@ -71,15 +79,20 @@ public class VortexClient {
 
             double reach = Math.min(1, snapshot.intensity() / 0.1);
             double bottom = (1 - reach) * Config.FUNNEL_HEIGHT.get();
-            for (int i = 0; i < 20; i++) {
-                double height = bottom + Math.random() * (Config.FUNNEL_HEIGHT.get() - bottom);
-                double funnelWidth = height * 0.3;
-                double angle = (level.getGameTime() * 0.3) + (height * 0.2);
-                double radius = funnelWidth / 2;
-                double offsetX = Math.cos(angle) * radius;
-                double offsetZ = Math.sin(angle) * radius;
-                level.addParticle(ParticleTypes.LARGE_SMOKE, true, snapshot.x() + offsetX, groundY + height, snapshot.z() + offsetZ, 0, 0, 0);
+
+            // Funnel loop
+            if (snapshot.type() == StormType.SUPERCELL) {
+                for (int i = 0; i < 20; i++) {
+                    double height = bottom + Math.random() * (Config.FUNNEL_HEIGHT.get() - bottom);
+                    double funnelWidth = height * 0.3;
+                    double angle = (level.getGameTime() * 0.3) + (height * 0.2);
+                    double radius = funnelWidth / 2;
+                    double offsetX = Math.cos(angle) * radius;
+                    double offsetZ = Math.sin(angle) * radius;
+                    level.addParticle(ParticleTypes.LARGE_SMOKE, true, snapshot.x() + offsetX, groundY + height, snapshot.z() + offsetZ, 0, 0, 0);
+                }
             }
+
         }
     }
 

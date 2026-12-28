@@ -58,7 +58,7 @@ public class Storm {
 
     public StormSnapshot toSnapshot() {
         double currentIntensity = getCurrentIntensity();
-        return new StormSnapshot(x, z, currentIntensity);
+        return new StormSnapshot(x, z, currentIntensity, type);
     }
 
     public CompoundTag save() {
