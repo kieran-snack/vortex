@@ -4,11 +4,11 @@ import com.nonexistent.vortex.client.ClientStorms;
 import com.nonexistent.vortex.storm.StormSnapshot;
 import com.nonexistent.vortex.storm.StormType;
 import net.minecraft.client.Minecraft;
-import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -18,9 +18,6 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.registries.RegistryManager;
-
-import java.util.ArrayList;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
 @Mod(value = Vortex.MODID, dist = Dist.CLIENT)
@@ -54,28 +51,14 @@ public class VortexClient {
             double cloudY = groundY + Config.FUNNEL_HEIGHT.get();
 
             Player player = Minecraft.getInstance().player;
-            double windStrengthFactor = Config.WIND_STRENGTH.get();
 
-            double wind = snapshot.getWindAt(player.getX(), player.getZ()) * windStrengthFactor;
             double roofY = level.getHeight(Heightmap.Types.MOTION_BLOCKING, player.getBlockX(), player.getBlockZ());
 
-            if (player.getEyeY() < roofY) {
-                wind = 0;
+            if (player.getEyeY() > roofY) {
+                Vec3 push = snapshot.getPushAt(player.getX(), player.getZ());
+                player.push(push.x, push.y, push.z);
             }
 
-            double distance = snapshot.distanceTo(player.getX(), player.getZ());
-            double directionX = (snapshot.x() - player.getX()) / distance;
-            double directionZ = (snapshot.z() - player.getZ()) / distance;
-            double spinX = -directionZ;
-            double spinZ = directionX;
-
-            if (snapshot.type() == StormType.SUPERCELL) {
-                if (distance >= 1) {
-                    player.push(wind * (directionX + spinX), 0, wind * (directionZ + spinZ));
-                }
-            } else {
-                player.push((wind * 0.3), 0, (wind * 0.3));
-            }
 
             for (int i = 0; i < 10; i++) {
                 double offsetX = Math.random() * width - width / 2;
