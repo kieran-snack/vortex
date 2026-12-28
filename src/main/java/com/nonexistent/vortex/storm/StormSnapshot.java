@@ -1,9 +1,11 @@
 package com.nonexistent.vortex.storm;
 
+import com.nonexistent.vortex.Config;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.phys.Vec3;
 
 public record StormSnapshot(double x, double z, double intensity, StormType type) {
     public static final StreamCodec<ByteBuf, StormSnapshot> STREAM_CODEC = StreamCodec.composite(
@@ -26,6 +28,26 @@ public record StormSnapshot(double x, double z, double intensity, StormType type
         }
         double wind = (1 - distance / radius) * intensity;
         return wind;
+    }
+
+    public Vec3 getPushAt(double otherX, double otherZ) {
+        double windStrengthFactor = Config.WIND_STRENGTH.get();
+        double wind = getWindAt(otherX, otherZ) * windStrengthFactor;
+        double distance = distanceTo(otherX, otherZ);
+        double directionX = (x - otherX) / distance;
+        double directionZ = (z - otherZ) / distance;
+        double spinX = -directionZ;
+        double spinZ = directionX;
+
+        if (type() == StormType.SUPERCELL) {
+            if (distance >= 1) {
+                return new Vec3((wind * (directionX + spinX)), 0, (wind * (directionZ + spinZ)));
+            }
+        } else {
+            return new Vec3((wind * 0.3), 0, (wind * 0.3));
+        }
+
+        return Vec3.ZERO;
     }
 
 }
