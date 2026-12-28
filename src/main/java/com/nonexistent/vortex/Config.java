@@ -41,6 +41,10 @@ public class Config {
             .comment("How intense the storm is.")
             .defineInRange("stormIntensity", 0.2, 0.05, 1.0);
 
+    public static final ModConfigSpec.IntValue SAFE_DEPTH = BUILDER
+            .comment("The safe depth for which you will *not* be kidnapped by a tornado")
+            .defineInRange("safeDepth", 10, 0, 200);
+
     public static final ModConfigSpec.ConfigValue<String> MAGIC_NUMBER_INTRODUCTION = BUILDER
             .comment("What you want the introduction message to be for the magic number")
             .define("magicNumberIntroduction", "The magic number is... ");

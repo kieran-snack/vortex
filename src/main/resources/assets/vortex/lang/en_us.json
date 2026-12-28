@@ -17,5 +17,7 @@
   "vortex.configuration.funnelHeight": "Funnel Height",
   "vortex.configuration.funnelHeight.tooltip": "How tall the funnel is (10-300 blocks).",
   "vortex.configuration.stormIntensity": "Storm Intensity",
-  "vortex.configuration.stormIntensity.tooltip": "How intense the storm is (0.05 - 1.0)."
+  "vortex.configuration.stormIntensity.tooltip": "How intense the storm is (0.05 - 1.0).",
+  "vortex.configuration.safeDepth": "Safe Depth",
+  "vortex.configuration.safeDepth.tooltip": "The depth at which a tornado will *not* kidnap you."
 }
