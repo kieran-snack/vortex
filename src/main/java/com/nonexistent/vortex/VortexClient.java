@@ -53,7 +53,7 @@ public class VortexClient {
 
             Player player = Minecraft.getInstance().player;
 
-            if (!Shelter.isSheltered(level, player)) {
+            if (!Shelter.isSheltered(level, player) && (!snapshot.isTooHigh(level, player))) {
                 Vec3 push = snapshot.getPushAt(player.getX(), player.getZ());
                 player.push(push.x, push.y, push.z);
             }

@@ -5,6 +5,9 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 
 public record StormSnapshot(double x, double z, double intensity, StormType type) {
@@ -50,4 +53,21 @@ public record StormSnapshot(double x, double z, double intensity, StormType type
         return Vec3.ZERO;
     }
 
+    public boolean isTooHigh (Level level, Entity entity) {
+        double groundY = level.getHeight(Heightmap.Types.MOTION_BLOCKING,  (int) x, (int) z);
+        double cloudY = groundY + Config.FUNNEL_HEIGHT.get();
+        return entity.getY() > cloudY + 8;
+    }
+
 }
+
+
+
+
+
+
+
+
+
+
+
