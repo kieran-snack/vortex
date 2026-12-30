@@ -46,6 +46,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.List;
+
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(Vortex.MODID)
 public class Vortex {
@@ -150,6 +152,7 @@ public class Vortex {
     public void onServerTick(ServerTickEvent.Post event) {
         manager.tick();
         pushEntities(event.getServer().overworld());
+        rollForStorm(event.getServer().overworld());
         PacketDistributor.sendToAllPlayers(new StormSyncPayload(manager.getSnapshots()));
     }
     @SubscribeEvent
@@ -207,5 +210,33 @@ public class Vortex {
             }
         }
 
+    }
+
+    private void rollForStorm(Level level) {
+        if (manager.getStormCount() >= 3) {
+            return;
+        }
+
+        if (Math.random() < 1.0 / (Config.STORM_MINUTES.get() * 1200)) {
+            Vortex.LOGGER.info("A storm is forming :O");
+
+            List<? extends Player> players = level.players();
+            if (players.isEmpty()) {
+                return;
+            }
+            Player player = players.get((int) (Math.random() * players.size()));
+
+            double stormX = player.getX() + Math.random() * 300 - 150;
+            double stormZ = player.getZ() + Math.random() * 300 - 150;
+
+            StormType type = StormType.THUNDERSTORM;
+            if (Math.random() < 0.25) {
+                type = StormType.SUPERCELL;
+            }
+
+            Storm storm = new Storm(stormX, stormZ, 0.05, 0.05, Config.STORM_INTENSITY.get(), Config.STORM_LIFESPAN.get(), type);
+            manager.addStorm(storm);
+            Vortex.LOGGER.info(storm.toString());
+        }
     }
 }

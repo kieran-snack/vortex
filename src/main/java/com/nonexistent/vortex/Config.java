@@ -43,6 +43,10 @@ public class Config {
             .comment("How much a tornado lifts you up.")
             .defineInRange("liftFactor", 2.0, 0, 10.0);
 
+    public static final ModConfigSpec.IntValue STORM_MINUTES = BUILDER
+            .comment("Average number of minutes between storms.")
+            .defineInRange("stormMinutes", 20, 1, 1000);
+
     public static final ModConfigSpec.ConfigValue<String> MAGIC_NUMBER_INTRODUCTION = BUILDER
             .comment("What you want the introduction message to be for the magic number")
             .define("magicNumberIntroduction", "The magic number is... ");
