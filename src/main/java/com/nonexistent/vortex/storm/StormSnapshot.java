@@ -41,10 +41,11 @@ public record StormSnapshot(double x, double z, double intensity, StormType type
         double directionZ = (z - otherZ) / distance;
         double spinX = -directionZ;
         double spinZ = directionX;
+        double lift = wind * Config.LIFT_FACTOR.get();
 
         if (type() == StormType.SUPERCELL) {
             if (distance >= 1) {
-                return new Vec3((wind * (directionX + spinX)), 0, (wind * (directionZ + spinZ)));
+                return new Vec3((wind * (directionX + spinX)), lift, (wind * (directionZ + spinZ)));
             }
         } else {
             return new Vec3((wind * 0.3), 0, (wind * 0.3));

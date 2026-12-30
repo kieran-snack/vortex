@@ -2,12 +2,14 @@ package com.nonexistent.vortex;
 
 import com.nonexistent.vortex.client.ClientStorms;
 import com.nonexistent.vortex.network.StormSyncPayload;
-import com.nonexistent.vortex.storm.Storm;
-import com.nonexistent.vortex.storm.StormManager;
-import com.nonexistent.vortex.storm.StormType;
+import com.nonexistent.vortex.storm.*;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -147,6 +149,7 @@ public class Vortex {
     @SubscribeEvent
     public void onServerTick(ServerTickEvent.Post event) {
         manager.tick();
+        pushEntities(event.getServer().overworld());
         PacketDistributor.sendToAllPlayers(new StormSyncPayload(manager.getSnapshots()));
     }
     @SubscribeEvent
@@ -186,5 +189,23 @@ public class Vortex {
         manager.addStorm(storm);
         source.sendSuccess(() -> Component.literal("Successfully spawned " + type.name() + " :D"), true);
         return 1;
+    }
+
+    private void pushEntities(Level level) {
+        for (StormSnapshot snapshot : manager.getSnapshots()){
+            AABB box = new AABB((snapshot.x() - 50), -64, (snapshot.z() - 50), (snapshot.x() + 50), 320, (snapshot.z() + 50));
+
+            for (Entity entity : level.getEntitiesOfClass(Entity.class, box)) {
+                if (entity instanceof Player) {
+                    continue;
+                }
+
+                if (!Shelter.isSheltered(level, entity) && (!snapshot.isTooHigh(level, entity))) {
+                    Vec3 push = snapshot.getPushAt(entity.getX(), entity.getZ());
+                    entity.push(push.x, push.y, push.z);
+                }
+            }
+        }
+
     }
 }
